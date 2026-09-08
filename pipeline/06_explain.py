@@ -4,7 +4,7 @@ import pandas as pd
 
 OUT = pathlib.Path(__file__).resolve().parents[1] / "data" / "out"
 K = 10 # number of recommendations per user
-REASONS = 2  # aspects named per explanation; more than two reads like a list, not a reason
+REASONS = 2  # aspects named per explanation
 
 scores = pd.read_parquet(OUT / "scores.parquet")
 users = pd.read_parquet(OUT / "user_profiles.parquet")

@@ -24,3 +24,39 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+/* --- Ace mark: crown-to-root wipe, the root dropping, then a single shine. --- */
+
+.ace-body {
+  animation: ace-wipe 900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
+}
+
+.ace-root {
+  transform-origin: 50% 78px;
+  animation: ace-drop 380ms cubic-bezier(0.34, 1.4, 0.64, 1) 1000ms both;
+}
+
+.ace-shine {
+  animation: ace-shine 900ms cubic-bezier(0.4, 0, 0.2, 1) 1350ms both;
+}
+
+@keyframes ace-wipe {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes ace-drop {
+  from { transform: translateY(-29px) scaleY(0.001); opacity: 0; }
+  to   { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+@keyframes ace-shine {
+  from { transform: rotate(18deg) translateX(-30px); }
+  to   { transform: rotate(18deg) translateX(190px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ace-body,
+  .ace-root { animation: none; }
+  .ace-shine { animation: none; opacity: 0; }
+}

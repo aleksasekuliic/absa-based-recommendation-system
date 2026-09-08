@@ -174,3 +174,10 @@ Rules:
 - More than one may apply — e.g. a new UI feature uses `frontend-design` for the look and `ponytail` for the implementation.
 - Also use the globally installed skills the same way (e.g. `dataviz` before any chart, `run` to launch the app).
 - If you skip a matching skill, say so explicitly and why.
+
+# UI rule: sharp edges
+
+**No pill shapes anywhere.** Buttons, inputs, tags, badges and cards all have
+square corners — no `rounded-full`, and no large corner radii standing in for it.
+The spade mark is the only curved thing on the page; keeping everything else
+sharp is what makes it read as the signature.

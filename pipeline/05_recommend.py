@@ -26,7 +26,7 @@ W = W * idf
 norm = np.linalg.norm(W, axis=1, keepdims=True)
 X = W.to_numpy() / np.where(norm == 0, 1, norm)
 sim = X @ X.T
-np.fill_diagonal(sim, 0.0)  # a user is not their own neighbour
+np.fill_diagonal(sim, 0.0)
 
 seen = (train.assign(one=1.0)
         .pivot_table(index="user_id", columns="parent_asin", values="one", aggfunc="max")
